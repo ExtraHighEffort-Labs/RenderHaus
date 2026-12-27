@@ -28,10 +28,10 @@ before(() => {
   ff("-f", "lavfi", "-i", "color=c=blue:s=320x240:r=24:d=1", "-f", "lavfi", "-i", "sine=f=880:d=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", INTRO);
   ff("-f", "lavfi", "-i", "color=c=yellow:s=320x240:r=24:d=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an", OUTRO);
   ff("-f", "lavfi", "-i", "sine=f=300:d=2", "-f", "mp3", MUSIC);
-  // Leave enough headroom in the fixture for differences between AAC encoders.
-  // At 0.48 the peaks need about 2 dB of limiting on FFmpeg 9.0.2 and 9.1.
+  // Use a click about 1 dB over the ceiling after gain. At 0.33, AAC encoder
+  // differences put the fixture either side of the limiter threshold.
   ff("-f", "lavfi", "-i", "color=c=red:s=320x240:r=24:d=3", "-f", "lavfi", "-i", "sine=f=440:d=3",
-    "-f", "lavfi", "-i", "aevalsrc=0.48*lt(mod(t\\,0.5)\\,0.001):s=44100:d=3",
+    "-f", "lavfi", "-i", "aevalsrc=0.40*lt(mod(t\\,0.5)\\,0.001):s=44100:d=3",
     "-filter_complex", "[1:a][2:a]amerge=inputs=2,pan=mono|c0=c0+c1[a]", "-map", "0:v", "-map", "[a]",
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", PEAKY);
   // An audio stream that carries only silence.
