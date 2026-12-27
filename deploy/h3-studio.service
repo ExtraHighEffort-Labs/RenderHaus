@@ -1,0 +1,59 @@
+# /etc/systemd/system/h3-studio.service — systemd production unit for RenderHaus.
+# Listens on 127.0.0.1:4310 behind a local reverse proxy / Tailscale Serve.
+[Unit]
+Description=RenderHaus - Self-hosted BYOK AI Cinema Studio
+Documentation=https://github.com/ExtraHighEffort-Labs/RenderHaus
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+LimitCORE=0
+Type=simple
+User=h3studio
+Group=h3studio
+WorkingDirectory=/opt/h3-studio
+Environment=NODE_ENV=production
+Environment=H3_STUDIO_PORT=4310
+Environment=H3_STUDIO_DATA_DIR=/var/lib/h3-studio
+Environment=H3_STUDIO_HOSTS=studio.example.com
+Environment=H3_STUDIO_PUBLIC_URL=https://studio.example.com
+# node:sqlite still prints an ExperimentalWarning on Node 22; it is stable for this use.
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/h3-studio/dist/server/index.js
+Restart=on-failure
+RestartSec=5
+# Signal only Node so its ffmpeg/ffprobe children can finish during drain.
+KillMode=mixed
+# Allow the worker to finish active provider requests and release their leases on shutdown.
+TimeoutStopSec=infinity
+
+# SQLite, API keys (secrets.json, 0600), uploads, job outputs.
+StateDirectory=h3-studio
+StateDirectoryMode=0700
+UMask=0077
+
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+# ffmpeg stitches and probes video in-process children.
+MemoryMax=4G
+TasksMax=512
+
+[Install]
+WantedBy=multi-user.target

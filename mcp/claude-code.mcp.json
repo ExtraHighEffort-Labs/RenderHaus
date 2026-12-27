@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "h3-studio": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./dist/mcp/index.js"]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Operator alert for failed unit %i
+
+[Service]
+Type=oneshot
+User=h3studio
+Environment=H3_ALERT_UNIT=%i
+Environment=H3_ALERT_SUMMARY_FILE=/var/lib/h3-studio-ops-check/summary.txt
+EnvironmentFile=-/etc/h3-studio/alert.env
+ExecCondition=/bin/sh -c 'test -n "$ALERT_COMMAND"'
+ExecStart=/bin/sh -c 'exec /bin/sh -c "$ALERT_COMMAND"'

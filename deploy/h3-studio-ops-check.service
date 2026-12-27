@@ -1,0 +1,13 @@
+[Unit]
+Description=Check RenderHaus operational health
+OnFailure=h3-studio-alert@%n.service
+
+[Service]
+Type=oneshot
+User=h3studio
+Environment=H3_STUDIO_PORT=4310
+# ALERTMANAGER_URL and RENDERHAUS_URL: failing checks are reported to Alertmanager, which emails.
+EnvironmentFile=-/etc/h3-studio/alert.env
+StateDirectory=h3-studio-ops-check
+StateDirectoryMode=0700
+ExecStart=/usr/bin/node /opt/h3-studio/scripts/ops-check.mjs

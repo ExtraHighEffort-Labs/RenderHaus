@@ -1,0 +1,61 @@
+{
+  "name": "renderhaus",
+  "version": "1.2.0a",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Open-source AI video production and cinema studio for product demos, filmmaking, motion graphics, narration and social exports. Self-hosted with a web editor and 58 MCP tools.",
+  "type": "module",
+  "exports": {
+    "./cloud-sdk": {
+      "types": "./dist/cloud-sdk.d.ts",
+      "default": "./dist/cloud-sdk.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "npm run build:server && npm run build:web && npm run build:mcp-client",
+    "build:server": "tsc -p tsconfig.json",
+    "build:web": "vite build",
+    "start": "node dist/server/index.js",
+    "studio": "npm run build && npm start",
+    "dev": "tsx watch src/server/index.ts",
+    "dev:web": "vite",
+    "mcp": "node dist/mcp/index.js",
+    "test": "node scripts/test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "build:mcp-client": "node scripts/build-mcp-client.mjs",
+    "mcp:remote": "node dist/mcp/remote.js",
+    "deploy": "bash scripts/deploy.sh",
+    "release-check": "node scripts/release-check.mjs",
+    "bump": "node --import tsx scripts/bump-version.ts",
+    "release-version": "node --import tsx scripts/check-release-version.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@hono/node-server": "^2.1.9",
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "hono": "^4.13.19",
+    "puppeteer-core": "^25.15.0",
+    "yazl": "^3.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/yazl": "^3.3.1",
+    "@vitejs/plugin-react": "^6.1.2",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.60.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.4"
+  }
+}

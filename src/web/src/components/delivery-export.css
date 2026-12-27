@@ -1,0 +1,271 @@
+/* I11 standalone delivery/export components. Scoped prefixes so the root can mount them
+   without changing Episode/Library/Generate styles. */
+
+.de-delivery,
+.de-episode-export {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.take-delivery {
+  margin-top: 10px;
+}
+
+.take-delivery > summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+.take-delivery .de-delivery {
+  margin-top: 8px;
+  padding: 12px;
+  gap: 10px;
+}
+
+.take-delivery .de-delivery h3 {
+  font-size: 13px;
+}
+
+.take-delivery .de-choice-grid {
+  gap: 8px;
+}
+
+.de-head h3,
+.de-episode-export h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.de-sub {
+  margin: 4px 0 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.de-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.de-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+
+.de-choice.is-selected {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--accent-soft);
+}
+
+.de-choice-title {
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.de-choice p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.de-note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.de-warn {
+  color: var(--warn, #d9a441);
+}
+
+.de-error {
+  color: var(--danger);
+}
+
+.de-error-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.de-missing {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.de-versions h4,
+.de-result h4 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.de-version {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.de-version:first-of-type {
+  border-top: 0;
+}
+
+.de-version.is-selected {
+  color: var(--text);
+}
+
+.de-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.de-pill-on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.de-meta,
+.de-mono {
+  color: var(--text-3);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+}
+
+.de-link {
+  color: var(--accent-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.de-link:hover {
+  text-decoration: underline;
+}
+
+.de-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.de-slot-list legend {
+  padding: 0;
+  margin-bottom: 5px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.de-slot-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.de-slot-row input {
+  accent-color: var(--accent);
+}
+
+.de-slot-label {
+  font-weight: 550;
+}
+
+.de-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.de-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.de-files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.de-files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.de-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .de-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .de-slot-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .de-slot-row .de-mono {
+    grid-column: 2;
+    overflow-wrap: anywhere;
+  }
+}

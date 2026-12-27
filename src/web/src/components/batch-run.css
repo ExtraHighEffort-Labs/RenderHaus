@@ -1,0 +1,24 @@
+.batch-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid var(--border); }
+.batch-toolbar .field-error { width: 100%; }
+.batch-slot { display: flex; align-items: flex-start; }
+.batch-check { padding: 14px 0 0 10px; }
+.batch-check input { accent-color: var(--accent); }
+.batch-slot .scene-item { flex: 1; min-width: 0; }
+.batch-review p { margin: 0; }
+.batch-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.batch-summary > div { display: flex; flex-direction: column; gap: 4px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; }
+.batch-summary span { font-size: 12px; color: var(--muted); }
+.batch-details, .batch-result { padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.batch-details summary { cursor: pointer; font-weight: 600; }
+.batch-details .slot-price-review { margin-top: 12px; }
+.batch-result .row { margin-top: 6px; }
+.batch-dialog-root .dialog-foot { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--border); }
+@media (max-width: 700px) {
+  .batch-slot { min-width: 220px; }
+  .batch-slot .scene-item .scene-meta { display: block; }
+}
+
+/* The slot comparison needs room for two videos; confirmations stay above this dialog. */
+.slot-compare-dialog .overlay { z-index: 70; }
+.slot-compare-dialog .dialog { z-index: 71; }
+.slot-compare-dialog .compare-head > button { display: none; }

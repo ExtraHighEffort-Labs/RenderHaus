@@ -1,0 +1,25 @@
+[Unit]
+Description=RenderHaus restore drill
+OnFailure=h3-studio-alert@%n.service
+
+[Service]
+Type=oneshot
+User=h3studio
+Group=h3studio
+WorkingDirectory=/opt/h3-studio
+Environment=H3_STUDIO_DATA_DIR=/var/lib/h3-studio
+Environment=H3_STUDIO_BACKUP_ROOT=/var/lib/h3-studio-backups
+EnvironmentFile=-/etc/h3-studio/backup.env
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/h3-studio/scripts/restore-drill.mjs
+
+# The drill's restored database can contain absolute paths into live data.
+ProtectSystem=strict
+ReadOnlyPaths=/var/lib/h3-studio
+ReadWritePaths=/var/lib/h3-studio-backups /var/lib/h3-studio/ops-status
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=read-only
+TimeoutStartSec=6h

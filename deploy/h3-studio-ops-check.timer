@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically check RenderHaus operational health
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=h3-studio-ops-check.service
+
+[Install]
+WantedBy=timers.target

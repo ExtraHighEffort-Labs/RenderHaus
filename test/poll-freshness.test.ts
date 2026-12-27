@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { pollDelay, pollFailure, pollFreshnessLabel, pollSuccess } from "../src/web/src/lib/poll-freshness";
+test("poll freshness retains the last success and caps exponential backoff", () => {
+  let state = pollSuccess(1000);
+  assert.equal(pollFreshnessLabel(state), null);
+  state = pollFailure(state);
+  assert.equal(state.updatedAt, 1000);
+  assert.match(pollFreshnessLabel(state)!, /reconnecting/);
+  assert.equal(state.failures, 1);
+  state = pollFailure(state);
+  assert.equal(state.failures, 2);
+  assert.match(pollFreshnessLabel(state)!, /reconnecting/);
+  state = pollFailure(state);
+  assert.equal(state.failures, 3);
+  assert.equal(pollFreshnessLabel(state), "Couldn't refresh — Retry");
+  assert.equal(pollDelay(1000, 0), 1000);
+  assert.equal(pollDelay(1000, 1), 2000);
+  assert.equal(pollDelay(1000, 2), 4000);
+  assert.equal(pollDelay(1000, 3), 8000);
+  assert.equal(pollDelay(1000, 20), 8000);
+  assert.deepEqual(pollSuccess(2000), { failures: 0, updatedAt: 2000 });
+});

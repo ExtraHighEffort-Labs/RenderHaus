@@ -1,0 +1,6 @@
+# The repository is LF throughout; normalize every text file on commit so editors and agents
+# on Windows can't introduce CRLF or mixed line endings.
+* text=auto eol=lf
+# Shell scripts and server config run on Linux: always LF.
+*.sh text eol=lf
+deploy/* text eol=lf

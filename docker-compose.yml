@@ -1,0 +1,20 @@
+services:
+  renderhaus:
+    build: .
+    container_name: renderhaus
+    restart: unless-stopped
+    ports:
+      # Bind strictly to host loopback by default; expose over Tailscale Serve or an authenticated reverse proxy
+      - "127.0.0.1:${RENDERHAUS_PORT:-4310}:4310"
+    environment:
+      NODE_ENV: production
+      RENDERHAUS_PORT: 4310
+      RENDERHAUS_BIND: 0.0.0.0
+      RENDERHAUS_DATA_DIR: /data
+      RENDERHAUS_HOSTS: ${RENDERHAUS_HOSTS:-}
+      RENDERHAUS_PUBLIC_URL: ${RENDERHAUS_PUBLIC_URL:-}
+    volumes:
+      - renderhaus_data:/data
+
+volumes:
+  renderhaus_data:

@@ -1,0 +1,78 @@
+.recast-cast-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.recast-member {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.recast-member .field,
+.recast-member select {
+  width: 100%;
+}
+.recast-member-types {
+  display: flex;
+  gap: 6px;
+}
+.recast-photo .input {
+  min-width: 0;
+}
+.recast-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.recast-image,
+.recast-frozen-image {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.recast-image {
+  padding: 0;
+  border: 2px solid var(--border);
+  background: var(--surface-3);
+  cursor: pointer;
+}
+.recast-image.selected {
+  border-color: var(--accent);
+}
+.recast-image img,
+.recast-frozen-image {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+}
+.recast-image span {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: white;
+  background: var(--accent);
+  font-weight: 700;
+}
+@media (max-width: 390px) {
+  .recast-photo {
+    flex-wrap: wrap;
+  }
+  .recast-member-types {
+    display: flex;
+    gap: 6px;
+  }
+  .recast-photo .input {
+    flex: 1 1 180px;
+  }
+}

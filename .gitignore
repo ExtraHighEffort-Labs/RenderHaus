@@ -1,0 +1,27 @@
+node_modules/
+dist/
+# Local-first runtime data: SQLite, secrets store, job outputs. Never commit.
+data/
+# Local Product Studio projects, captures and export caches
+secrets.json
+studio.sqlite*
+scene-cache/
+.render-*/
+*.mp4
+*.webm
+*.mkv
+*.mov
+*.m4v
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.aac
+*.ogg
+*.srt
+*.vtt
+*.zip
+*.log
+.env*
+!.env.example
+!deploy/*.env.example

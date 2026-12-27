@@ -1,0 +1,53 @@
+.rough-cut { display: flex; flex-direction: column; gap: 18px; padding: 16px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.rough-cut h3, .rough-cut h4, .rough-cut h5 { margin: 0; }
+.rough-cut h3 { font-size: 15px; }
+.rough-cut h4 { font-size: 14px; }
+.rough-cut h5 { font-size: 13px; }
+.rough-sub { margin: 4px 0 0; color: var(--text-3); font-size: 12.5px; line-height: 1.45; }
+.rough-section { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); min-width: 0; }
+.rough-section-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; flex-wrap: wrap; }
+.rough-slots { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; }
+.rough-slot { display: flex; flex: 0 0 150px; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px; text-align: left; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); cursor: pointer; font: inherit; font-size: 12px; }
+.rough-slot.selected { border-color: var(--accent); background: var(--accent-soft); }
+.rough-slot:focus-visible, .rough-cut a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rough-slot > span:not(.badge) { color: var(--text-3); }
+.rough-video, .rough-slate { width: min(100%, 480px); }
+.rough-video { position: relative; background: #000; }
+.rough-video video { display: block; width: 100%; max-height: 450px; }
+.rough-slate { min-height: 180px; display: grid; place-items: center; padding: 16px; background: #111; color: white; text-align: center; }
+.caption-overlay { position: absolute; bottom: 18%; left: 8%; right: 8%; text-align: center; color: white; text-shadow: 0 1px 3px black, 0 0 4px black; white-space: pre-line; pointer-events: none; }
+.rough-actions, .rough-meta, .rough-downloads { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.rough-options { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 16px 22px; }
+.rough-options > div { max-width: 100%; }
+.rough-options .field { width: 110px; }
+.rough-label { display: block; margin-bottom: 6px; color: var(--text-2); font-size: 12px; font-weight: 600; }
+.rough-switch { display: flex; align-items: center; gap: 8px; align-self: center; font-size: 12.5px; }
+.rough-show { display: grid; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.rough-show-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; font-size: 12.5px; }
+.rough-show-name { flex: 1 1 220px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.rough-show-name strong { color: var(--text); margin-right: 4px; }
+.rough-status:empty { display: none; }
+.rough-status p { margin: 0 0 8px; font-size: 12.5px; }
+.rough-error { color: var(--danger); font-size: 12.5px; margin: 0; }
+.rough-warning { margin: 0; padding: 10px 12px; border: 1px solid var(--warn); border-radius: var(--r); color: var(--text); background: var(--surface-2); font-size: 12.5px; display: flex; flex-direction: column; gap: 8px; }
+.rough-trim { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); }
+.rough-trim .field { width: 96px; }
+.rough-progress { overflow: hidden; height: 6px; border-radius: 6px; background: var(--surface-3); }
+.rough-progress i { display: block; height: 100%; width: 35%; background: var(--accent); animation: rough-progress 1.5s ease-in-out infinite alternate; }
+@keyframes rough-progress { from { transform: translateX(0); } to { transform: translateX(185%); } }
+@media (prefers-reduced-motion: reduce) { .rough-progress i { animation: none; } }
+.caption-editor { display: flex; flex-direction: column; gap: 10px; }
+.rough-meta { font-size: 12px; color: var(--text-2); }
+.caption-cue { display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); }
+.caption-cue.active { border-color: var(--accent); }
+.cue-head { display: flex; align-items: center; gap: 8px; }
+.cue-times { display: flex; gap: 12px; flex-wrap: wrap; }
+.cue-time { display: flex; align-items: end; flex-wrap: wrap; gap: 6px; }
+.cue-time .field { width: 100px; }
+.caption-cue textarea { width: 100%; min-height: 64px; resize: vertical; }
+.rough-history { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.rough-history-item { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface-2); font-size: 12.5px; }
+.rough-downloads { margin-top: 8px; }
+.rough-downloads a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.rough-downloads a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .rough-cut { padding: 12px; } .rough-options { gap: 14px; } .cue-times { flex-direction: column; } .rough-slot { flex-basis: 135px; } }

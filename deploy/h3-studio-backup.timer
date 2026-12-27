@@ -1,0 +1,12 @@
+[Unit]
+Description=RenderHaus backup every six hours
+
+[Timer]
+# 00:30, 06:30, 12:30 and 18:30 UTC. The backup computer pulls the newest snapshot at a quarter
+# to the hour after (scripts/install-backup-pull.ps1).
+OnCalendar=*-*-* 00/6:30:00 UTC
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
